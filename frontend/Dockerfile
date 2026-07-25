@@ -1,4 +1,4 @@
-FROM node:18-alpine
+FROM node:18-bookworm-slim
 
 WORKDIR /app
 
@@ -6,7 +6,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm ci && npm install @rollup/rollup-linux-x64-gnu --no-save
 
 # Copy the rest of the application
 COPY . .
